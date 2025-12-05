@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Theory Practice - Connected Graph</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel = "stylesheet" href = "style.css" ></link>
+
+</head>
+<!-- Removed 'items-center' class to allow content to flow naturally and enable scrolling -->
+<body class="min-h-screen flex justify-center p-4 font-sans antialiased selection:bg-indigo-600 selection:text-white">
+
+    <!-- Removed max-w-xl to use the entire screen width -->
+    <div class="glass-card w-full rounded-3xl overflow-hidden relative text-slate-100 transition-all duration-300">
+
+        <!-- Header (Stats & Controls) -->
+        <div id="header" class="hidden px-6 py-4 border-b border-gray-700 flex justify-between items-center bg-gray-900/70">
+            <div class="flex items-center gap-4">
+                <div class="flex flex-col">
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Attempt</span>
+                    <span id="question-count" class="text-lg font-black text-white">#1</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Streak</span>
+                    <span id="streak-count" class="text-lg font-black text-orange-400">0 🔥</span>
+                </div>
+            </div>
+            <button onclick="endQuiz()" class="text-xs font-bold text-gray-400 hover:text-red-400 transition-colors uppercase tracking-wider flex items-center gap-1">
+                <i class="fa-solid fa-power-off"></i> Quit
+            </button>
+        </div>
+
+        <!-- 1. Start Screen -->
+        <div id="start-screen" class="p-8 md:p-12 text-center fade-in bg-zinc-900">
+            <div class="w-24 h-24 bg-gradient-to-br from-purple-500 to-blue-500 rounded-3xl mx-auto mb-6 flex items-center justify-center shadow-lg shadow-blue-500/40 transform -rotate-6">
+                <i class="fa-brands fa-python text-5xl text-white"></i>
+            </div>
+            <h1 class="text-4xl font-black text-white mb-3 tracking-tight">Python Theory Lab</h1>
+            <p class="text-gray-400 mb-8 text-lg leading-relaxed">
+                Test your core Python knowledge using a dynamic, connected graph visualization.
+            </p>
+            <button onclick="startQuiz()" class="primary-btn w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-4 px-8 rounded-xl active:scale-95 flex items-center justify-center gap-2 group">
+                <span>Start Practice</span>
+                <i class="fa-solid fa-bolt group-hover:translate-x-1 transition-transform"></i>
+            </button>
+        </div>
+
+        <!-- 2. Question Container (Graph Visualization) -->
+        <div id="quiz-container" class="hidden p-6 md:p-8 bg-zinc-900">
+
+            <!-- Timer Bar -->
+            <div id="timer-bar-container" class="w-full h-2 bg-gray-700 rounded-full mb-6">
+                <div id="timer-bar" class="h-full bg-indigo-500 rounded-full" style="width: 100%;"></div>
+            </div>
+
+            <!-- Graph Visualization Area -->
+            <div id="tree-visualizer" class="relative flex justify-start items-center overflow-hidden">
+
+                <!-- SVG Layer for Drawing Connections -->
+                <svg id="connection-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+                <!-- Central Question Node (z-index 20 ensures it sits over the SVG lines) -->
+                <div id="question-node" class="absolute flex items-center justify-center p-6 text-center shadow-2xl rounded-xl">
+                    <h2 id="question-text" class="font-extrabold leading-snug text-white">
+                        <!-- Question loads here -->
+                    </h2>
+                </div>
+
+                <!-- Option Nodes (The Branches) -->
+                <div id="options-grid" class="absolute w-full h-full">
+                    <!-- Options will be dynamically placed and styled here by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. End Screen -->
+        <div id="end-screen" class="hidden p-8 md:p-12 text-center fade-in bg-zinc-900">
+            <div class="mb-6">
+                <span class="text-6xl">🏁</span>
+            </div>
+            <h2 class="text-3xl font-black text-white mb-2">Session Ended</h2>
+            <div class="grid grid-cols-2 gap-4 my-8">
+                <div class="p-4 bg-gray-800 rounded-2xl border border-gray-700">
+                    <div class="text-sm text-gray-400 font-bold uppercase">Total Attempted</div>
+                    <div id="final-total" class="text-3xl font-black text-white">0</div>
+                </div>
+                <div class="p-4 bg-green-900/30 rounded-2xl border border-green-700">
+                    <div class="text-sm text-green-400 font-bold uppercase">Correct</div>
+                    <div id="final-score" class="text-3xl font-black text-green-400">0</div>
+                </div>
+            </div>
+            <button onclick="restartQuiz()" class="w-full bg-gray-700 hover:bg-gray-600 text-white font-bold py-4 px-8 rounded-xl transition-all transform active:scale-95">
+                Start New Session
+            </button>
+        </div>
+
+    </div>
+    <script src = "script.js"></script>
+
+</body>
+</html>

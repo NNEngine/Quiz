@@ -1,0 +1,94 @@
+	/* Global Styles for High Contrast Dark Theme */
+body {
+	background: linear-gradient(135deg, #000000 0%, #171717 100%);
+	color: #e5e5e5;
+	font-family: 'Inter', sans-serif;
+	/* Removed overflow: hidden; to allow scrolling */
+}
+
+/* Dark Glassmorphism Card (Now Full Width) */
+.glass-card {
+	background: rgba(24, 24, 27, 0.8);
+	backdrop-filter: blur(20px) saturate(180%);
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	box-shadow: 0 0 25px rgba(0, 0, 0, 0.9), 0 0 10px rgba(99, 102, 241, 0.15);
+	transition: all 0.3s ease;
+}
+
+/* --- Graph Visualization Styles --- */
+
+/* Central Question Node (Left-Root) */
+#question-node {
+	transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+	/* Left-Root Positioning */
+	width: 35%;
+	height: auto;
+	min-height: 10rem;
+	left: 5%;
+	top: 50%;
+	transform: translateY(-50%) scale(0.5); /* Centered vertically, initial hidden state */
+
+	opacity: 0;
+	background: linear-gradient(135deg, #4f46e5 0%, #a78bfa 100%);
+	text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+	z-index: 20;
+	font-size: 1.1rem; /* Slightly smaller font */
+}
+
+/* Option Node Styles (The "Data Nodes" - Vertical Branches) */
+.option-node {
+	width: 45%;
+	height: auto;
+	padding: 0.75rem; /* Reduced padding */
+	border-radius: 0.75rem; /* Less rounded corners */
+	font-size: 0.85rem; /* Smaller font */
+	text-align: left;
+	font-weight: 500;
+	background: rgba(40, 40, 45, 0.9);
+	border: 2px solid #3f3f46;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+	cursor: pointer;
+	transition: all 0.2s ease-in-out;
+
+	/* Initial state for branch animation */
+	opacity: 0;
+	transform: scale(0.8) translateY(-50%); /* Start hidden and scaled down */
+	z-index: 20;
+}
+
+.option-node:hover {
+	border-color: #a78bfa;
+	transform: scale(1.02) translateY(-50%); /* Keep vertical centering */
+	box-shadow: 0 0 15px rgba(167, 139, 250, 0.5);
+}
+
+/* New style to hide text initially (Phase 4 of animation) */
+.option-text {
+	opacity: 0;
+	transition: opacity 0.4s ease-in;
+}
+
+
+/* Container for the Visualization */
+#tree-visualizer {
+	min-height: 550px; /* Increased height to spread branches */
+}
+
+/* SVG Layer for Connections */
+#connection-svg {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 10;
+	pointer-events: none;
+}
+
+/* Style for the connecting paths (now curved) */
+.branch-line {
+	stroke: #4f46e5;
+	stroke-width: 2;
+	fill: none; /* Crucial for path elements */
+	transition: stroke 0.5s ease-in-out, stroke-width 0.5s ease;
+}
